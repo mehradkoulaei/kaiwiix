@@ -22,7 +22,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--ivory); }
+html { overflow-x: clip; scroll-behavior: smooth; background: var(--ivory); }
 body {
   margin: 0;
   color: var(--ink);
@@ -551,7 +551,7 @@ main, .footer { position: relative; z-index: 1; }
   .section-heading h2, .principles h2 { font-size: clamp(38px, 12vw, 54px); }
   .section-intro { margin-top: 17px; font-size: 14px; line-height: 1.9; }
   .hero-motion > img, .hero-motion > video, .hero-motion > canvas { object-position: 59% center; }
-  .hero-motion video, .hero-motion canvas { display: none; }
+  .hero-motion canvas { display: none; }
   .hero-wash { background: linear-gradient(0deg, rgba(29,19,12,.7) 0%, rgba(29,19,12,.15) 65%), rgba(29,19,12,.1); }
   .hero__content { align-items: flex-end; padding: 120px 0 350px; }
   .hero__copy { width: 100%; margin: 0; }
@@ -603,7 +603,7 @@ main, .footer { position: relative; z-index: 1; }
   .campaign-collage::-webkit-scrollbar { display: none; }
   .campaign-collage .media-card, .campaign-collage .video-card { width: 100%; aspect-ratio: 4 / 5; grid-area: auto; scroll-snap-align: start; }
   .campaign-collage__motion video { object-position: center; }
-  .product-reel { width: 100vw; aspect-ratio: 4 / 5; margin-right: calc((100vw - var(--shell)) / -2); }
+  .product-reel { width: 100vw; aspect-ratio: 4 / 5; margin-inline-start: 0; margin-inline-end: calc((100vw - var(--shell)) / -2); }
   .product-reel video { object-position: center; }
   .product-quality { grid-template-columns: 1fr; padding-block: 75px; }
   .product-quality .media-card { aspect-ratio: 4 / 3; }

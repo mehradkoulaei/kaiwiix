@@ -318,6 +318,11 @@ export function HeroMotionBackground({ video, poster }: { video: string; poster:
     const display = canvasRef.current;
     if (!source || !display) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      source.loop = true;
+      void source.play().catch(() => undefined);
+      return () => source.pause();
+    }
 
     const frames: HTMLCanvasElement[] = [];
     let captureHandle = 0;
