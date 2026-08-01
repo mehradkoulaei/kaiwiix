@@ -2,6 +2,8 @@ import { ArrowDown, ArrowLeft, ArrowUpLeft } from "lucide-react";
 import { AmbientBackground, BackgroundAudio, Footer, HeroMotionBackground, MediaCard, Navbar, SectionHeading, TextLink, VideoCard } from "./components";
 import { media } from "./media";
 
+const publicAsset = (file: string) => `${import.meta.env.BASE_URL}media/${file}`;
+
 function App() {
   return (
     <>
@@ -64,10 +66,10 @@ function App() {
                 decoding="async"
               />
             </div>
-            <img className="sticker-showcase__sticker sticker-showcase__sticker--matcha" src="/media/sticker-matcha.png" alt="" loading="lazy" decoding="async" />
-            <img className="sticker-showcase__sticker sticker-showcase__sticker--sandwich" src="/media/sticker-breakfast.png" alt="" loading="lazy" decoding="async" />
-            <img className="sticker-showcase__sticker sticker-showcase__sticker--croissant" src="/media/sticker-croissant.png" alt="" loading="lazy" decoding="async" />
-            <img className="sticker-showcase__sticker sticker-showcase__sticker--purple" src="/media/sticker-purple-drink.png" alt="" loading="lazy" decoding="async" />
+            <img className="sticker-showcase__sticker sticker-showcase__sticker--matcha" src={publicAsset("sticker-matcha.png")} alt="" loading="lazy" decoding="async" />
+            <img className="sticker-showcase__sticker sticker-showcase__sticker--sandwich" src={publicAsset("sticker-breakfast.png")} alt="" loading="lazy" decoding="async" />
+            <img className="sticker-showcase__sticker sticker-showcase__sticker--croissant" src={publicAsset("sticker-croissant.png")} alt="" loading="lazy" decoding="async" />
+            <img className="sticker-showcase__sticker sticker-showcase__sticker--purple" src={publicAsset("sticker-purple-drink.png")} alt="" loading="lazy" decoding="async" />
             <figcaption id="sticker-showcase-caption">
               <span dir="ltr">KAI STICKER PACK</span>
               <p>یک مجموعه کوچک از طعم‌ها و حال‌وهوای KAI</p>

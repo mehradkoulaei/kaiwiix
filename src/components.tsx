@@ -286,15 +286,15 @@ export function VideoCard({ item, className = "", label }: { item: MediaItem; cl
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.45) activateVideo(video);
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.18) activateVideo(video);
       else deactivateVideo(video);
-    }, { threshold: [0, 0.45, 0.75] });
+    }, { threshold: [0, 0.18, 0.45] });
     observer.observe(video);
     return () => { observer.disconnect(); deactivateVideo(video); };
   }, []);
   return (
     <figure className={`video-card motion-card ${className} reveal`} onPointerMove={moveCard} onPointerLeave={resetCard}>
-      <video ref={ref} muted playsInline loop preload="none" poster={item.poster} aria-label={item.alt} style={{ objectPosition: item.position }}>
+      <video ref={ref} muted playsInline loop preload="metadata" poster={item.poster} aria-label={item.alt} style={{ objectPosition: item.position }}>
         <source src={item.src} />
       </video>
       {label && <figcaption><span>{label}</span><ArrowUpLeft size={16} /></figcaption>}
