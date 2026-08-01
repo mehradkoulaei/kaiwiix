@@ -9,7 +9,7 @@ export type MediaItem = {
   poster?: string;
 };
 
-const path = (file: string) => `/media/${encodeURIComponent(file).replace(/%2F/g, "/")}`;
+const path = (file: string) => `${import.meta.env.BASE_URL}media/${encodeURIComponent(file).replace(/%2F/g, "/")}`;
 
 export const media = {
   campaignHero: {
